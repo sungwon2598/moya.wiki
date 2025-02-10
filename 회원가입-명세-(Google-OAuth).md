@@ -11,18 +11,17 @@
 ### 1.2 공통 Response 형식
 ```typescript
 interface ApiResponse<T> {
+  status: HTTP Status Code;
   data?: T;
-  meta: {
-    status: 'SUCCESS' | 'ERROR';
-    pagination?: {
-      page: number;
-      size: number;
-    };
-  };
   error?: {
     code: string;
     message: string;
     details?: any;
+  };
+  pagination?: {
+    page: number;
+    size: number;
+    ..
   };
 }
 ```
